@@ -17,10 +17,32 @@
     return VALID_FILTERS.includes(c) ? c : 'todas';
   }
 
+  // Filtros secundarios: tipo de estancia (noche | mes) y número de huéspedes
+  const extra = { estancia: '', huespedes: '' };
+
+  function readExtra() {
+    const params = new URLSearchParams(location.search);
+    const est = params.get('estancia') || '';
+    const h = params.get('huespedes') || '';
+    extra.estancia = ['noche', 'mes'].includes(est) ? est : '';
+    extra.huespedes = /^[1-5]$/.test(h) ? h : '';
+  }
+
+  function matchesExtra(e) {
+    const c = e.condiciones || {};
+    if (extra.huespedes && c.huespedes < Number(extra.huespedes)) return false;
+    if (extra.estancia === 'noche' && e.unidad !== 'noche') return false;
+    if (extra.estancia === 'mes' && !(e.unidad === 'mes' || e.renta_mensual || c.estancias_largas)) return false;
+    return true;
+  }
+
   function updateUrl(filter) {
     const url = new URL(location.href);
     if (filter === 'todas') url.searchParams.delete('ciudad');
     else url.searchParams.set('ciudad', filter);
+    Object.entries(extra).forEach(([k, v]) => {
+      if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+    });
     history.replaceState(null, '', url.toString());
   }
 
@@ -46,11 +68,10 @@
     const grid = document.querySelector('[data-prop-grid]');
     if (!grid || typeof ESTUDIOS === 'undefined' || typeof CARDS === 'undefined') return;
 
-    const list = filter === 'todas'
-      ? ESTUDIOS
-      : ESTUDIOS.filter(e => e.ciudad === filter);
+    const list = CARDS.ordenar(ESTUDIOS.filter(e =>
+      (filter === 'todas' || e.ciudad === filter) && matchesExtra(e)));
 
-    grid.innerHTML = list.map((e, i) => CARDS.renderCard(e, i)).join('');
+    grid.innerHTML = list.map(e => CARDS.renderCard(e)).join('');
 
     // Empty state
     const empty = document.querySelector('.cat-empty');
@@ -66,11 +87,6 @@
     // Re-aplicar i18n a los textos nuevos
     if (typeof I18N !== 'undefined' && I18N.apply) I18N.apply(I18N.currentLang);
 
-    // Re-disparar observer de fade-in si NAV está disponible
-    if (typeof NAV !== 'undefined' && NAV._initFadeIn) {
-      // pequeño delay para que el DOM se asiente
-      setTimeout(() => NAV._initFadeIn(), 80);
-    }
   }
 
   function applyFilter(filter, { pushUrl = true } = {}) {
@@ -87,6 +103,16 @@
 
   function init() {
     renderCounts();
+    readExtra();
+    Object.keys(extra).forEach(k => {
+      const sel = document.getElementById('f-' + k);
+      if (!sel) return;
+      sel.value = extra[k];
+      sel.addEventListener('change', () => {
+        extra[k] = sel.value;
+        applyFilter(document.querySelector('.cat-filter--active')?.dataset.filter || 'todas');
+      });
+    });
     const initial = getInitialFilter();
     applyFilter(initial, { pushUrl: false });
 

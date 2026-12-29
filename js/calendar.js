@@ -127,8 +127,6 @@
       render(container, []);
       const note = document.createElement('p');
       note.className = 'calendar__legend';
-      note.style.color = 'var(--text-muted)';
-      note.style.fontStyle = 'italic';
       note.textContent = (lang() === 'en')
         ? 'Live availability sync not configured yet — please ask via the form.'
         : 'Sincronización en vivo aún no configurada — confirma disponibilidad por el formulario.';

@@ -31,7 +31,7 @@ const NAV = {
   <div class="nav__inner">
 
     <a href="${base}index.html" class="nav__logo" aria-label="Estancias Vaguba — Inicio">
-      <img src="${base}img/logo-mark.png"
+      <img src="${base}img/logo-nav.png" width="237" height="240"
            alt="Estancias Vaguba"
            data-i18n-alt="img.logo.alt">
     </a>
@@ -42,6 +42,7 @@ const NAV = {
       <a href="${base}nosotros.html"    class="${cls('nosotros')}"    data-i18n="nav.nosotros">Nosotros</a>
       <a href="${base}blog.html"        class="${cls('blog')}"        data-i18n="nav.blog">Blog</a>
       <a href="${base}contacto.html"    class="${cls('contacto')}"    data-i18n="nav.contacto">Contacto</a>
+      <a href="https://wa.me/523221399526" class="btn btn--ghost nav__wa" target="_blank" rel="noopener">WhatsApp</a>
       <button class="lang-toggle"
               aria-label="Cambiar idioma"
               data-i18n-aria="nav.lang_label">EN</button>
@@ -68,9 +69,9 @@ const NAV = {
       <!-- Marca -->
       <div>
         <a href="${base}index.html" class="footer__logo" aria-label="Estancias Vaguba">
-          <img src="${base}img/logo-estancias-vaguba-light.png"
+          <img src="${base}img/logo-nav.png"
                alt="Estancias Vaguba"
-               width="140" height="142">
+               width="120" height="122">
         </a>
         <p class="footer__tagline" data-i18n="footer.tagline">
           Rentas amuebladas en el Pacífico mexicano
@@ -152,15 +153,7 @@ const NAV = {
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Scroll: clase .scrolled al nav
     const nav = document.getElementById('main-nav');
-    if (nav) {
-      const onScroll = () => {
-        nav.classList.toggle('scrolled', window.scrollY > 30);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
 
     // Hamburger móvil
     const hamburger = document.getElementById('nav-hamburger');
@@ -190,36 +183,6 @@ const NAV = {
       });
     }
 
-    // Fade-in observer
-    this._initFadeIn();
-  },
-
-  _initFadeIn() {
-    if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-      return;
-    }
-    // Reutilizar el observer entre llamadas (cards inyectadas, etc.)
-    if (!this._fadeObserver) {
-      this._fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            this._fadeObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
-    }
-    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
-      // Si el elemento ya está dentro del viewport en el primer paint, márcalo visible al toque
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (r.top < vh * 0.92) {
-        el.classList.add('visible');
-      } else {
-        this._fadeObserver.observe(el);
-      }
-    });
   }
 };
 
@@ -228,15 +191,4 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof I18N !== 'undefined') {
     I18N.apply(I18N.currentLang);
   }
-  // Re-revisar fade-in tras un breve delay para capturar elementos en viewport
-  // (cards inyectadas y secciones que cargan después de fuentes/imágenes)
-  setTimeout(() => NAV._initFadeIn(), 100);
-  // Failsafe: tras 1.5s, marcar visible cualquier fade-in pendiente
-  // (para que el sitio sea utilizable si IntersectionObserver no funciona
-  //  como se espera, en herramientas de captura o entornos limitados)
-  setTimeout(() => {
-    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
-      el.classList.add('visible');
-    });
-  }, 1500);
 });

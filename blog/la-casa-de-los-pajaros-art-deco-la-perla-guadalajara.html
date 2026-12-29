@@ -39,7 +39,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 
 <link rel="stylesheet" href="../css/variables.css">
 <link rel="stylesheet" href="../css/base.css">
@@ -126,7 +126,7 @@ html[lang="en"] .lang-es { display: none !important; }
 }
 
 .article-hero {
-  padding-top: calc(var(--nav-height) + clamp(2.5rem, 5vw, 4rem));
+  padding-top: clamp(1.5rem, 4vw, 3rem);
   padding-bottom: clamp(2rem, 4vw, 3rem);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
@@ -155,7 +155,7 @@ html[lang="en"] .lang-es { display: none !important; }
   font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: var(--ls-xwide);
-  text-transform: uppercase;
+  
   color: var(--terracota);
   display: block;
   margin-bottom: var(--space-md);
@@ -163,7 +163,7 @@ html[lang="en"] .lang-es { display: none !important; }
 
 .article-title {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 600;
   font-size: clamp(2rem, 4.5vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: var(--ls-tight);
@@ -203,7 +203,7 @@ html[lang="en"] .lang-es { display: none !important; }
 
 .article-body h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   line-height: 1.15;
   color: var(--text);
@@ -219,8 +219,8 @@ html[lang="en"] .lang-es { display: none !important; }
 
 .article-body h3 {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 600;
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   color: var(--text);
   margin: var(--space-xl) 0 var(--space-md);
@@ -291,15 +291,15 @@ html[lang="en"] .lang-es { display: none !important; }
 
 /* Pull quote */
 .pull-quote {
-  border-left: 3px solid var(--terracota);
+  
   padding: var(--space-md) var(--space-xl);
   margin: var(--space-2xl) 0;
-  background: var(--marfil);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--ocre-claro);
+  border-radius: var(--r-md);
 }
 .pull-quote p {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.5;
   color: var(--text);
@@ -328,7 +328,7 @@ html[lang="en"] .lang-es { display: none !important; }
   font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
+  
   color: var(--mostaza-d);
   display: block;
   margin-bottom: var(--space-xs);
@@ -353,7 +353,7 @@ html[lang="en"] .lang-es { display: none !important; }
 }
 .article-cta__text h3 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 600;
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
   color: var(--crema);
   margin: 0 0 var(--space-sm);
@@ -377,7 +377,7 @@ html[lang="en"] .lang-es { display: none !important; }
   font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: var(--ls-xwide);
-  text-transform: uppercase;
+  
   color: var(--text-muted);
   margin-bottom: var(--space-lg);
 }
@@ -404,14 +404,14 @@ html[lang="en"] .lang-es { display: none !important; }
   font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
+  
   color: var(--terracota);
   display: block;
   margin-bottom: var(--space-sm);
 }
 .related-card__title {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: var(--fs-lg);
   color: var(--text);
   line-height: 1.25;

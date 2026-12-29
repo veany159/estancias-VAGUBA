@@ -43,9 +43,9 @@
     const hasPromo = estudio.precio_regular && estudio.precio_regular > estudio.precio;
     let html = `$${fmt(estudio.precio)} <small>MXN</small> <span class="prop-hero__price-unit">${unidad}</span>`;
     if (hasPromo) {
-      const tag = `<span class="prop-hero__promo-tag" style="display:inline-block;background:var(--color-mostaza,#D4920A);color:#2B2B2B;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;padding:.3em .7em;border-radius:3px;font-family:var(--font-body);">${en ? 'Summer deal' : 'Promoción de verano'}</span>`;
-      const reg = `<span class="prop-hero__price-regular" style="display:block;margin-top:.3rem;font-size:.48em;color:var(--text-muted);font-family:var(--font-body);">${en ? 'Regular' : 'Antes'} <s>$${fmt(estudio.precio_regular)} MXN</s></span>`;
-      html = `${tag}<br>${html}${reg}`;
+      const tag = `<span class="prop-hero__promo-tag">${en ? 'Summer deal' : 'Promoción de verano'}</span>`;
+      const reg = `<span class="prop-hero__price-regular">${en ? 'Regular' : 'Antes'} <s>$${fmt(estudio.precio_regular)} MXN</s></span>`;
+      html = `${tag}${html}${reg}`;
     }
     return {
       html,
@@ -64,40 +64,66 @@
     return parts.length ? parts.join(' · ') : tr('estudio.disponible');
   }
 
-  // ── Imagen cover (foto 1 si tiene reales, Unsplash si no) ──
+  // ── Fotos: portada primero, luego el resto en su orden ──
   function coverFor(estudio) {
-    if (typeof CARDS !== 'undefined' && CARDS.fallbackImg) {
-      return CARDS.fallbackImg(estudio, 1);
-    }
-    return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80&auto=format&fit=crop';
+    return CARDS.fallbackImg(estudio, CARDS.coverIndex(estudio.slug));
   }
 
-  function thumbsFor(estudio) {
-    // Si tiene fotos reales, devolvemos TODAS (hasta 9) con sus captions.
-    // Cada item: { src, caption, index }
-    if (typeof CARDS !== 'undefined' && CARDS.hasRealPhotos && CARDS.hasRealPhotos[estudio.slug]) {
-      const max = CARDS.hasRealPhotos[estudio.slug];
-      const variants = [];
-      // Empezamos en foto 2 (la 1 es la portada que ya se muestra grande)
-      for (let i = 2; i <= max && variants.length < 9; i++) {
-        variants.push({
-          src: CARDS.fallbackImg(estudio, i),
-          caption: CARDS.captionFor ? CARDS.captionFor(estudio.slug, i) : '',
-          index: i
-        });
-      }
-      return variants;
-    }
-    // Fallback: 4 placeholders variados con seed distinto
-    const variants = [];
-    for (let i = 0; i < 4; i++) {
-      variants.push({
-        src: coverFor({ ...estudio, id: `${estudio.id}-v${i}` }),
-        caption: '',
-        index: i + 2
+  function fotosDe(estudio) {
+    const total = CARDS.hasRealPhotos[estudio.slug] || 1;
+    const cover = CARDS.coverIndex(estudio.slug);
+    const orden = [cover];
+    for (let i = 1; i <= total; i++) if (i !== cover) orden.push(i);
+    return orden.map(i => ({
+      src: CARDS.fallbackImg(estudio, i),
+      caption: CARDS.captionFor(estudio.slug, i)
+    }));
+  }
+
+  // ── Galería: mosaico + visor con todas las fotos ──
+  function renderGallery(estudio) {
+    const box = qs('[data-gallery]');
+    if (!box) return;
+    const fotos = fotosDe(estudio);
+    const alt = (f, i) => f.caption || `${estudio.nombre}, foto ${i + 1}`;
+
+    box.innerHTML = `
+      <div class="gallery__grid">
+        ${fotos.map((f, i) => `
+          <button type="button" class="gallery__item" data-foto="${i}">
+            <img src="${f.src}" alt="${alt(f, i)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+          </button>`).join('')}
+      </div>
+      <button type="button" class="btn btn--ghost gallery__all" data-foto="0">${tr('prop.ver_fotos').replace('{n}', fotos.length)}</button>
+      <dialog class="lightbox" aria-label="${estudio.nombre}">
+        <div class="lightbox__bar">
+          <span>${estudio.nombre}</span>
+          <button type="button" class="btn btn--ghost" data-close>${tr('prop.cerrar')}</button>
+        </div>
+        <div class="lightbox__list">
+          ${fotos.map((f, i) => `
+            <figure>
+              <img src="${f.src}" alt="${alt(f, i)}" loading="lazy">
+              ${f.caption ? `<figcaption>${f.caption}</figcaption>` : ''}
+            </figure>`).join('')}
+        </div>
+      </dialog>`;
+
+    const dialog = qs('dialog', box);
+    const figuras = qsa('figure', dialog);
+    qsa('[data-foto]', box).forEach(btn => {
+      btn.addEventListener('click', () => {
+        dialog.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        const i = Number(btn.dataset.foto);
+        if (i === 0) { dialog.scrollTop = 0; return; }
+        // Las fotos previas cargan en diferido: se espera la elegida antes de saltar a ella
+        const previas = figuras.slice(0, i + 1).map(f => { const im = qs('img', f); im.loading = 'eager'; return im.decode().catch(() => {}); });
+        Promise.all(previas).then(() => figuras[i].scrollIntoView({ block: 'center', behavior: 'instant' }));
       });
-    }
-    return variants;
+    });
+    qs('[data-close]', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   }
 
   // ── Render principal ──────────────────────────────
@@ -110,16 +136,7 @@
     setOg('og:title', `${estudio.nombre} — Estancias Vaguba`);
     setOg('og:description', `${estudio.nombre} en ${estudio.zona}. Estancia amueblada lista para entrar.`);
 
-    // Posición numérica entre todas (índice + 1)
-    const idx = allEstudios.findIndex(e => e.slug === estudio.slug);
-    const num = String(idx + 1).padStart(2, '0');
 
-    // Coordenadas aproximadas por ciudad
-    const coords = {
-      gdl:   '20.66°N · 103.35°O',
-      pv:    '20.65°N · 105.22°O',
-      bahia: '20.78°N · 105.36°O'
-    };
 
     const precio = formatPrecio(estudio);
     const cond = estudio.condiciones || {};
@@ -128,18 +145,18 @@
     const data = {
       'nombre':       estudio.nombre,
       'zona':         estudio.zona,
-      'num':          `№ ${num}`,
-      'coord':        coords[estudio.ciudad] || '',
       'precio_html':  precio.html,
       'precio_nota':  precio.note,
       'huespedes':    cond.huespedes || '—',
       'habitaciones': cond.habitaciones || '—',
       'banos':        cond.banos || '—',
+      'huespedes_lbl': cond.huespedes === 1 ? tr('estudio.huesped') : tr('estudio.huespedes'),
       'habitaciones_lbl': pluralize(cond.habitaciones, tr('estudio.habitaciones'), tr('estudio.habitaciones_pl')),
       'banos_lbl':    pluralize(cond.banos, tr('estudio.banos'), tr('estudio.banos_pl')),
       'condicion_text': formatCondicion(estudio),
       'slug':         estudio.slug,
-      'res_title_a':  tr('prop.res_title_a'),
+      // "Reserva esta casa", pero "este estudio" / "este departamento"
+      'res_title_a':  estudio.tipo === 'casa' ? tr('prop.res_title_a') : tr('prop.res_title_a').replace('esta', 'este'),
       'res_title_b':  estudio.nombre.split(' ')[0].toLowerCase(),
       'rel_ciudad':   ciudadNombre(estudio.ciudad)
     };
@@ -152,15 +169,6 @@
         el.innerHTML = data[key];
       } else {
         el.textContent = data[key];
-      }
-    });
-
-    // data-bind-img
-    qsa('[data-bind-img]').forEach(el => {
-      const key = el.dataset.bindImg;
-      if (key === 'cover') {
-        el.src = coverFor(estudio);
-        el.alt = estudio.nombre;
       }
     });
 
@@ -207,7 +215,6 @@
         aviso = document.createElement('div');
         aviso.className = 'prop-hero__ocupada';
         aviso.setAttribute('role', 'status');
-        aviso.style.cssText = 'margin:0 0 1.1rem;padding:.75rem 1rem;border-left:3px solid var(--color-teja,#8B2E0A);background:rgba(139,46,10,.07);border-radius:4px;line-height:1.4;';
         actions.parentNode.insertBefore(aviso, actions);
       }
       const cta = actions ? actions.querySelector('.btn--primary') : null;
@@ -220,9 +227,9 @@
             ? (en ? (estudio.descripcion.en || estudio.descripcion.es) : estudio.descripcion.es)
             : (en ? 'Message us about future availability.' : 'Escríbenos para conocer disponibilidad futura.');
           aviso.innerHTML =
-            '<strong style="color:var(--color-teja,#8B2E0A);">' +
-            (en ? 'Currently booked' : 'Este estudio se encuentra actualmente rentado') + '</strong><br>' +
-            '<span style="color:var(--text-muted,#6b6b6b);">' +
+            '<strong>' +
+            (en ? 'Currently booked' : 'Este estudio se encuentra actualmente rentado') + '</strong>' +
+            '<span>' +
             subtitulo +
             '</span>';
         }
@@ -242,7 +249,6 @@
       if (!nota && priceBlock) {
         nota = document.createElement('p');
         nota.className = 'prop-hero__mensual';
-        nota.style.cssText = 'margin:.7rem 0 0;padding:.5rem .85rem;display:inline-block;font-size:.9rem;line-height:1.35;color:var(--color-azulejo,#1F4E7A);background:rgba(31,78,122,.07);border-radius:4px;';
         priceBlock.appendChild(nota);
       }
       const applyMensual = () => {
@@ -272,11 +278,9 @@
       let sec = qs('.prop-descripcion');
       if (!sec && anchorAmen && anchorAmen.parentNode) {
         sec = document.createElement('section');
-        sec.className = 'section section--sm prop-descripcion';
-        sec.innerHTML = '<div class="container">'
-          + '<h2 class="prop-section__title prop-descripcion__title" style="margin:0 0 .6rem;"></h2>'
-          + '<p class="prop-descripcion__text" style="max-width:62ch;margin:0;line-height:1.75;color:var(--color-carbon,#2B2B2B);"></p>'
-          + '</div>';
+        sec.className = 'prop-descripcion';
+        sec.innerHTML = '<h2 class="prop-section__title prop-descripcion__title"></h2>'
+          + '<p class="prop-descripcion__text"></p>';
         anchorAmen.parentNode.insertBefore(sec, anchorAmen);
       }
       const applyDesc = () => {
@@ -302,59 +306,8 @@
       amenList.innerHTML = estudio.amenidades.map(a => `<li>${a}</li>`).join('');
     }
 
-    // ── Thumbnails (galería extendida con captions) ──
-    const thumbs = qs('[data-thumbs]');
-    if (thumbs) {
-      const variants = thumbsFor(estudio);
-      thumbs.innerHTML = variants.map((v, i) => {
-        const captionBadge = v.caption
-          ? `<span class="prop-hero__thumb-badge" title="${v.caption}">★</span>`
-          : '';
-        return `
-          <button type="button" class="prop-hero__thumb ${i === 0 ? 'prop-hero__thumb--active' : ''}"
-                  data-thumb-idx="${i}"
-                  data-thumb-caption="${v.caption || ''}"
-                  aria-label="Foto ${v.index}${v.caption ? ' — ' + v.caption : ''}">
-            <img src="${v.src}" alt="${v.caption || ''}" loading="lazy">
-            ${captionBadge}
-          </button>
-        `;
-      }).join('');
-
-      const mainImg = qs('.prop-hero__main-img img');
-      const captionEl = qs('[data-main-caption]') || (() => {
-        // Inyectar elemento de caption si no existe en el template
-        const el = document.createElement('div');
-        el.className = 'prop-hero__main-caption';
-        el.setAttribute('data-main-caption', '');
-        const mainContainer = qs('.prop-hero__main-img');
-        if (mainContainer && mainContainer.parentNode) {
-          mainContainer.parentNode.insertBefore(el, mainContainer.nextSibling);
-        }
-        return el;
-      })();
-
-      thumbs.addEventListener('click', (e) => {
-        const btn = e.target.closest('.prop-hero__thumb');
-        if (!btn || !mainImg) return;
-        const idx = parseInt(btn.dataset.thumbIdx, 10);
-        const v = variants[idx];
-        mainImg.src = v.src;
-        mainImg.alt = v.caption || estudio.nombre;
-        if (captionEl) {
-          captionEl.textContent = v.caption || '';
-          captionEl.style.display = v.caption ? 'block' : 'none';
-        }
-        qsa('.prop-hero__thumb', thumbs).forEach(t => t.classList.remove('prop-hero__thumb--active'));
-        btn.classList.add('prop-hero__thumb--active');
-      });
-
-      // Iniciar con caption vacío (la portada no lleva caption)
-      if (captionEl) {
-        captionEl.textContent = '';
-        captionEl.style.display = 'none';
-      }
-    }
+    // ── Galería ───────────────────────────────────
+    renderGallery(estudio);
 
     // ── Calendario ────────────────────────────────
     if (estudio.airbnb && typeof CALENDAR !== 'undefined') {
@@ -367,7 +320,8 @@
       const related = allEstudios
         .filter(e => e.ciudad === estudio.ciudad && e.slug !== estudio.slug)
         .slice(0, 3);
-      relGrid.innerHTML = related.map((e, i) => CARDS.renderCard(e, i)).join('');
+      relGrid.innerHTML = CARDS.ordenar(related).map(e => CARDS.renderCard(e)).join('');
+      if (typeof I18N !== 'undefined') I18N.apply(I18N.currentLang);
     }
 
     // ── JSON-LD Schema ───────────────────────────
@@ -426,7 +380,9 @@
 
   function setupForm(estudio) {
     const form = qs('#reserva-form');
-    if (!form) return;
+    // renderPropiedad corre de nuevo al cambiar idioma: enlazar el envío una sola vez
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

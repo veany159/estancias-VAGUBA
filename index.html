@@ -8,7 +8,7 @@
   <!-- ── SEO ─────────────────────────────────────── -->
   <meta name="description" content="Furnished studios and homes for long-term stays in Puerto Vallarta, Guadalajara, and Bahía de Banderas. Direct from the owner. WiFi, kitchen, move-in ready. From $4,500 MXN/month.">
         data-i18n-meta="meta.home.desc">
-  <meta name="theme-color" content="#F5EFE0">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://estanciasvaguba.com/">
 
   <!-- Open Graph -->
@@ -33,11 +33,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 
   <!-- ── Hero image preload (LCP) ────────────────── -->
-  <link rel="preload" as="image"
-        href="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80&auto=format&fit=crop">
+  <link rel="preload" as="image" href="img/propiedades/casa-heidi-2.jpg">
 
   <!-- ── Stylesheets ─────────────────────────────── -->
   <link rel="stylesheet" href="css/variables.css">
@@ -87,91 +86,92 @@
 
   <main>
 
-    <!-- ══════════════════════════════════════════════
-         HERO — composición editorial asimétrica
-    ══════════════════════════════════════════════ -->
-    <section class="hero" aria-label="Hero">
+    <!-- Composición editorial asimétrica -->
+    <section class="hero" aria-labelledby="hero-h">
       <div class="container">
-        <div class="hero__grid">
 
-          <!-- Lado izquierdo: tipografía -->
-          <div class="hero__text">
-            <p class="hero__index">
-              <span class="hero__index-num">№ 01</span>
-              <span data-i18n="hero.index">Índice 01 — Estancias en el Pacífico</span>
-            </p>
-
-            <h1 class="hero__title" data-i18n="hero.title">
-              Vive México,<br>sin <em>prisa</em>.
-            </h1>
-
-            <p class="hero__lead" data-i18n="hero.lead">
-              Estudios y casas amuebladas para estadías largas en el Pacífico mexicano. Cada propiedad pensada para que llegues con maleta y empieces a vivir desde el primer día.
-            </p>
-
-            <div class="hero__actions">
-              <a href="propiedades.html" class="btn btn--primary btn--lg" data-i18n="hero.cta_primary">
-                Ver propiedades
-              </a>
-              <a href="nosotros.html" class="btn btn--link" data-i18n="hero.cta_secondary">
-                Cómo funciona
-              </a>
-            </div>
-
-            <div class="hero__meta">
-              <div class="hero__meta-item">
-                <span class="hero__meta-num">10</span>
-                <span class="hero__meta-label" data-i18n="hero.meta1_label">Propiedades</span>
-              </div>
-              <div class="hero__meta-item">
-                <span class="hero__meta-num">3</span>
-                <span class="hero__meta-label" data-i18n="hero.meta2_label">Destinos</span>
-              </div>
-              <div class="hero__meta-item">
-                <span class="hero__meta-num" data-i18n="hero.meta3_value">3 noches</span>
-                <span class="hero__meta-label" data-i18n="hero.meta3_label">Estancia mínima</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lado derecho: imagen con detalles -->
-          <div class="hero__media">
-            <div class="hero__coord">
-              <span class="hero__coord-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.coord">20.78°N · 105.36°O</span>
-            </div>
-
-            <div class="hero__image-frame">
-              <a href="/propiedades/casa-heidi.html" aria-label="Ver Casa Elisa, Bahía de Banderas">
-                <div class="hero__image"
-                     role="img"
-                     aria-label="Casa Elisa, Bahía de Banderas"
-                     data-i18n-aria="img.hero.alt"
-                     style="background-image:url('/img/propiedades/casa-heidi-2.jpg');">
-                </div>
-              </a>
-            </div>
-
-            <a href="/propiedades/casa-heidi.html" class="hero__card" style="text-decoration:none;">
-              <span class="hero__card-eyebrow" data-i18n="hero.card_eyebrow">Destacada</span>
-              <span class="hero__card-title" data-i18n="hero.card_title">Casa Elisa, Bahía de Banderas</span>
-              <span class="hero__card-meta" data-i18n="hero.card_meta">5 huéspedes · 2 hab · A/C</span>
-            </a>
-          </div>
-
+        <div class="hero__top">
+          <h1 id="hero-h" class="hero__title" data-i18n="hero.title">
+            Vive México,<br> sin <em>prisa</em>.
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">
+            Estudios y casas amuebladas para estadías largas en el Pacífico mexicano. Cada propiedad pensada para que llegues con maleta y empieces a vivir desde el primer día.
+          </p>
         </div>
+
+        <!-- Buscador: abre el catálogo ya filtrado (?ciudad= &estancia= &huespedes=) -->
+        <form class="search" action="propiedades.html" method="get">
+          <label class="field">
+            <span class="field__label" data-i18n="search.destino">Destino</span>
+            <select name="ciudad">
+              <option value="todas" data-i18n="search.destino_todos">Todos los destinos</option>
+              <option value="pv">Puerto Vallarta</option>
+              <option value="bahia">Bahía de Banderas</option>
+              <option value="gdl">Guadalajara</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label" data-i18n="search.estancia">Estancia</span>
+            <select name="estancia">
+              <option value="" data-i18n="search.estancia_todas">Noche o mes</option>
+              <option value="noche" data-i18n="search.estancia_noche">Por noche</option>
+              <option value="mes" data-i18n="search.estancia_mes">Por mes</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label" data-i18n="search.huespedes">Huéspedes</span>
+            <select name="huespedes">
+              <option value="" data-i18n="search.huespedes_todos">Cualquiera</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary" data-i18n="hero.cta_primary">Ver propiedades</button>
+        </form>
+
+        <!-- Mosaico: fotos reales de las propiedades -->
+        <div class="hero__mosaic">
+          <a class="hero__tile hero__tile--main" href="propiedades/casa-heidi.html">
+            <img src="img/propiedades/casa-heidi-2.jpg" alt="Sala de Casa Elisa, Bahía de Banderas" data-i18n-alt="img.hero.alt" fetchpriority="high">
+            <span class="hero__tag"><span data-i18n="hero.card_title">Casa Elisa, Bahía de Banderas</span> <small data-i18n="hero.card_meta">5 huéspedes · 2 hab · A/C</small></span>
+          </a>
+          <a class="hero__tile" href="propiedades/departamento-los-sauces-puerto-vallarta.html">
+            <img src="img/propiedades/departamento-los-sauces-puerto-vallarta-2.jpg" alt="Sala de Departamento Claude, Puerto Vallarta">
+            <span class="hero__tag">Departamento Claude</span>
+          </a>
+          <a class="hero__tile" href="barrios.html#bahia">
+            <img src="img/barrio-valle-dorado.jpg" alt="Playa en Bahía de Banderas">
+            <span class="hero__tag">Bahía de Banderas</span>
+          </a>
+          <a class="hero__tile" href="propiedades/casa-claude-black.html">
+            <img src="img/propiedades/casa-claude-black-1.jpg" alt="Sala y comedor de Casa Claude Black, Bahía de Banderas">
+            <span class="hero__tag">Casa Claude Black</span>
+          </a>
+          <a class="hero__tile" href="propiedades.html?ciudad=gdl">
+            <img src="img/propiedades/estudio-a-el-cenzontle-9.jpg" alt="Sala común de la casa en La Perla, Guadalajara">
+            <span class="hero__tag">La Perla, Guadalajara</span>
+          </a>
+        </div>
+
+        <div class="hero__facts">
+          <span><strong>10</strong> <span data-i18n="hero.meta1_label">Propiedades</span></span>
+          <span><strong>3</strong> <span data-i18n="hero.meta2_label">Destinos</span></span>
+          <span><span data-i18n="hero.meta3_label">Estancia mínima</span>: <strong data-i18n="hero.meta3_value">3 noches</strong></span>
+          <a href="nosotros.html" class="btn btn--link" data-i18n="hero.cta_secondary">Cómo funciona</a>
+        </div>
+
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         02 — PROPIEDADES DESTACADAS
-    ══════════════════════════════════════════════ -->
+    <!-- Propiedades destacadas -->
     <section class="section" id="propiedades-home" aria-labelledby="props-h">
       <div class="container">
 
-        <div class="section-head section-head--split fade-in">
+        <div class="section-head section-head--split">
           <div>
-            <span class="section-head__number" data-i18n="section.props.number">— 02 / Selección</span>
             <h2 id="props-h" class="section-head__title mt-sm" data-i18n="section.props.title">
               Una selección de<br><em>estancias</em> cuidadas
             </h2>
@@ -190,14 +190,11 @@
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         03 — DESTINOS
-    ══════════════════════════════════════════════ -->
+    <!-- Destinos -->
     <section class="section section--alt" id="destinos-home" aria-labelledby="dest-h">
       <div class="container">
 
-        <div class="section-head section-head--center fade-in">
-          <span class="section-head__number" data-i18n="section.dest.number">— 03 / Geografía</span>
+        <div class="section-head">
           <h2 id="dest-h" class="section-head__title" data-i18n="section.dest.title">
             Tres rincones del<br><em>Pacífico mexicano</em>
           </h2>
@@ -208,57 +205,67 @@
 
         <div class="destinos">
 
-          <a href="propiedades.html?ciudad=gdl" class="destino fade-in" style="animation-delay:0ms">
+          <a href="propiedades.html?ciudad=gdl" class="destino destino--gdl">
+            <img src="img/barrio-la-perla.jpg" alt="Centro Histórico de Guadalajara" loading="lazy">
+            <div class="destino__body">
             <span class="destino__eyebrow" data-i18n="dest.gdl.eyebrow">Guadalajara</span>
             <h3 class="destino__name" data-i18n="dest.gdl.name">La Perla,<br>Guadalajara</h3>
             <p class="destino__desc" data-i18n="dest.gdl.desc">
               Cuatro estudios amueblados en colonia universitaria. Pensados para estudiantes, profesionistas en rotación y nómadas digitales que necesitan base por meses.
             </p>
             <span class="destino__count" data-i18n="dest.gdl.count">4 estudios · Renta mensual</span>
+            </div>
           </a>
 
-          <a href="propiedades.html?ciudad=pv" class="destino fade-in" style="animation-delay:120ms">
+          <a href="propiedades.html?ciudad=pv" class="destino destino--pv">
+            <img src="img/mercado-puerto-vallarta.jpg" alt="Mercado de fruta en Puerto Vallarta" loading="lazy">
+            <div class="destino__body">
             <span class="destino__eyebrow" data-i18n="dest.pv.eyebrow">Puerto Vallarta</span>
             <h3 class="destino__name" data-i18n="dest.pv.name">Primavera &amp;<br>Los Sauces</h3>
             <p class="destino__desc" data-i18n="dest.pv.desc">
               Cuatro propiedades en Puerto Vallarta: estudios con A/C en Col. Primavera y un departamento familiar de dos recámaras en Fracc. Los Sauces.
             </p>
             <span class="destino__count" data-i18n="dest.pv.count">4 propiedades · Renta por noche</span>
+            </div>
           </a>
 
-          <a href="propiedades.html?ciudad=bahia" class="destino fade-in" style="animation-delay:240ms">
+          <a href="propiedades.html?ciudad=bahia" class="destino destino--bahia">
+            <img src="img/barrio-valle-dorado.jpg" alt="Playa en Bahía de Banderas" loading="lazy">
+            <div class="destino__body">
             <span class="destino__eyebrow" data-i18n="dest.bahia.eyebrow">Bahía de Banderas</span>
             <h3 class="destino__name" data-i18n="dest.bahia.name">Valle Dorado,<br>Bahía de Banderas</h3>
             <p class="destino__desc" data-i18n="dest.bahia.desc">
               Dos casas con cocina completa, A/C y patio en fraccionamiento tranquilo. Ideales para familias, parejas y quienes buscan estancias largas cerca del mar.
             </p>
             <span class="destino__count" data-i18n="dest.bahia.count">2 casas · Estancias cortas y largas</span>
+            </div>
           </a>
 
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         04 — POR QUÉ ESTANCIAS VAGUBA
-    ══════════════════════════════════════════════ -->
-    <section class="section section--dark" id="por-que" aria-labelledby="why-h">
+    <!-- Por qué estancias vaguba -->
+    <section class="section" id="por-que" aria-labelledby="why-h">
       <div class="container">
+        <div class="porque">
+        <figure class="porque__media">
+          <img src="img/propiedades/estudio-a-el-cenzontle-9.jpg" alt="Sala común de la casa en La Perla, Guadalajara" loading="lazy">
+        </figure>
+        <div>
 
-        <div class="section-head section-head--center fade-in">
-          <span class="section-head__number" data-i18n="section.por_que.number" style="color:var(--ocre);">— 04 / Por qué</span>
+        <div class="section-head">
           <h2 id="why-h" class="section-head__title" data-i18n="section.por_que.title">
             Pensado para<br><em>quedarse</em>
           </h2>
-          <p class="section-head__lead" style="color:rgba(255,253,249,0.78);" data-i18n="section.por_que.lead">
+          <p class="section-head__lead" data-i18n="section.por_que.lead">
             No somos una plataforma. Somos dueños locales que conocen la colonia, la persona del puesto y el camino al mercado.
           </p>
         </div>
 
         <div class="promesas">
 
-          <div class="promesa fade-in" style="animation-delay:0ms">
-            <span class="promesa__num" data-i18n="promesa.1.num">i.</span>
+          <div class="promesa">
             <h3 class="promesa__title" data-i18n="promesa.1.title">
               Llegas con <em>maleta</em>, no con planes
             </h3>
@@ -267,8 +274,7 @@
             </p>
           </div>
 
-          <div class="promesa fade-in" style="animation-delay:120ms">
-            <span class="promesa__num" data-i18n="promesa.2.num">ii.</span>
+          <div class="promesa">
             <h3 class="promesa__title" data-i18n="promesa.2.title">
               Dueños <em>locales</em>, sin intermediarios
             </h3>
@@ -277,8 +283,7 @@
             </p>
           </div>
 
-          <div class="promesa fade-in" style="animation-delay:240ms">
-            <span class="promesa__num" data-i18n="promesa.3.num">iii.</span>
+          <div class="promesa">
             <h3 class="promesa__title" data-i18n="promesa.3.title">
               Estadías <em>flexibles</em>, por noche o por mes
             </h3>
@@ -288,23 +293,22 @@
           </div>
 
         </div>
+        </div>
+        </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         05 — CTA FINAL
-    ══════════════════════════════════════════════ -->
-    <section class="cta-final" aria-labelledby="cta-h">
+    <!-- Cta final -->
+    <section class="section cat-cta" aria-labelledby="cta-h">
       <div class="container">
-        <div class="cta-final__inner fade-in">
-          <span class="section-head__number" data-i18n="cta_final.number">— 05 / Empieza aquí</span>
-          <h2 id="cta-h" class="cta-final__title" data-i18n="cta_final.title">
+        <div style="text-align:center;">
+          <h2 id="cta-h" class="cat-cta__title" data-i18n="cta_final.title">
             ¿Pensando en venirte<br>una <em>temporada</em>?
           </h2>
-          <p class="cta-final__lead" data-i18n="cta_final.lead">
+          <p class="cat-cta__lead" data-i18n="cta_final.lead">
             Cuéntanos qué buscas y en qué fechas. Te respondemos en menos de 24 horas — incluyendo fines de semana.
           </p>
-          <div class="cta-final__actions">
+          <div class="cat-cta__actions">
             <a href="contacto.html" class="btn btn--primary btn--lg" data-i18n="cta_final.cta_primary">
               Escríbenos
             </a>
@@ -331,7 +335,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const grid = document.querySelector('[data-prop-grid="all"]');
       if (!grid || typeof ESTUDIOS === 'undefined') return;
-      const list = ESTUDIOS.slice(0, parseInt(grid.dataset.limit, 10) || 6);
+      const list = CARDS.ordenar(ESTUDIOS).slice(0, parseInt(grid.dataset.limit, 10) || 6);
       CARDS.renderGrid(list, grid);
     });
   </script>

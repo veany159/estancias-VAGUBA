@@ -34,6 +34,37 @@ const CARDS = {
     'estudio-c-gdl': { 1: 'jpeg', 6: 'jpeg' }
   },
 
+  /* Foto de portada (tarjeta y galería). Si no está aquí, se usa la 1. */
+  portada: {
+    'casa-heidi': 2,
+    'estudio-b-gdl': 6,
+    'estudio-c-gdl': 2,
+    'estudio-d-gdl': 3,
+    'departamento-los-sauces-puerto-vallarta': 2
+  },
+
+  coverIndex(slug) { return this.portada[slug] || 1; },
+
+  /* Orden en portada y catálogo: primero lo disponible y, dentro de eso, esta lista.
+     Lo que no aparezca aquí va al final, en el orden de estudios.js. */
+  orden: [
+    'casa-heidi',
+    'departamento-los-sauces-puerto-vallarta',
+    'casa-claude-black',
+    'estudio-b-black-puerto-vallarta',
+    'estudio-c-black-puerto-vallarta',
+    'estudio-c-gdl',
+    'estudio-a-black-puerto-vallarta'
+  ],
+
+  ordenar(lista) {
+    const lugar = (e) => {
+      const i = this.orden.indexOf(e.slug);
+      return (e.disponible === false ? 100 : 0) + (i === -1 ? 50 : i);
+    };
+    return [...lista].sort((a, b) => lugar(a) - lugar(b));
+  },
+
   /* Captions opcionales por foto: { slug: { numero: textoES } }
      El sitio muestra el caption en español por defecto.
      Si el slug/foto no tiene caption, no se muestra etiqueta. */
@@ -114,10 +145,10 @@ const CARDS = {
     const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
     const hasPromo = estudio.precio_regular && estudio.precio_regular > estudio.precio;
     const regFmt = hasPromo ? (estudio.precio_regular % 1 === 0 ? estudio.precio_regular.toLocaleString('es-MX') : estudio.precio_regular.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : '';
-    const promoTag = hasPromo ? `<span style="display:block;font-size:0.6rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-mostaza,#D4920A);font-family:var(--font-body);margin-bottom:0.15rem;">${en ? 'Summer deal' : 'Promoción de verano'}</span>` : '';
-    const promoReg = hasPromo ? ` <s style="font-size:0.62em;color:var(--text-muted);margin-left:0.35rem;">$${regFmt}</s>` : '';
+    const promoTag = hasPromo ? `<span class="prop-card__promo">${en ? 'Summer deal' : 'Promoción de verano'}</span>` : '';
+    const promoReg = hasPromo ? ` <s>$${regFmt}</s>` : '';
     return `<span class="prop-card__price">${promoTag}
-              $${precio} <small style="font-size:0.5em;letter-spacing:0.05em;color:var(--text-muted);font-style:normal;font-family:var(--font-body);">MXN</small>
+              $${precio} <small>MXN</small>
               <span class="prop-card__price-unit" data-i18n="${unitKey}">${estudio.unidad === 'noche' ? '/ noche' : '/ mes'}</span>${promoReg}
             </span>`;
   },
@@ -125,7 +156,7 @@ const CARDS = {
   renderMeta(estudio) {
     const c = estudio.condiciones;
     const items = [];
-    items.push(`<span>${c.huespedes} <span data-i18n="estudio.huespedes">huéspedes</span></span>`);
+    items.push(`<span>${c.huespedes} <span data-i18n="${c.huespedes === 1 ? 'estudio.huesped' : 'estudio.huespedes'}">huéspedes</span></span>`);
     items.push(`<span>${c.habitaciones} <span data-i18n="${c.habitaciones > 1 ? 'estudio.habitaciones_pl' : 'estudio.habitaciones'}">${c.habitaciones > 1 ? 'hab.' : 'hab.'}</span></span>`);
     items.push(`<span>${c.banos} <span data-i18n="${c.banos > 1 ? 'estudio.banos_pl' : 'estudio.banos'}">${c.banos > 1 ? 'baños' : 'baño'}</span></span>`);
     return items.join('');
@@ -137,47 +168,35 @@ const CARDS = {
     return inPropDir ? `${slug}.html` : `propiedades/${slug}.html`;
   },
 
-  renderCard(estudio, index = 0) {
-    const num = String(index + 1).padStart(2, '0');
-    const img = this.fallbackImg(estudio);
-    const isAirbnb = !!estudio.airbnb;
+  renderCard(estudio) {
+    const img = this.fallbackImg(estudio, this.coverIndex(estudio.slug));
     const href = this.hrefFor(estudio.slug);
+    const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+    const badge = estudio.disponible === false
+      ? `<span class="prop-card__badge prop-card__badge--ocupada">${en ? 'Booked' : 'Ocupada'}</span>`
+      : (estudio.airbnb ? `<span class="prop-card__badge">${en ? 'Also on Airbnb' : 'También en Airbnb'}</span>` : '');
 
+    // Toda la tarjeta es clicable: el enlace del título la cubre (ver .prop-card__title a::after)
     return `
-<article class="prop-card fade-in" style="animation-delay:${index * 80}ms">
-  <a href="${href}" class="prop-card__media-link" aria-label="${estudio.nombre}">
-    <div class="prop-card__media">
-      <span class="prop-card__num">№ ${num}</span>
-      ${isAirbnb ? `<span class="prop-card__badge prop-card__badge--airbnb">Airbnb</span>` : ''}
-      ${estudio.disponible === false ? `<span class="prop-card__badge prop-card__badge--ocupada" style="position:absolute;top:12px;right:12px;background:var(--color-teja,#8B2E0A);color:#F5EFE0;padding:.28rem .6rem;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;border-radius:3px;z-index:3;">${(typeof I18N!=='undefined'&&I18N.currentLang==='en')?'Booked':'Ocupada'}</span>` : ''}
-      <img class="prop-card__image"
-           src="${img}"
-           alt="${estudio.nombre}"
-           loading="lazy"
-           decoding="async">
-    </div>
-  </a>
+<article class="prop-card">
+  <div class="prop-card__media">
+    ${badge}
+    <img class="prop-card__image" src="${img}" alt="${estudio.nombre}" loading="lazy" decoding="async">
+  </div>
   <div class="prop-card__body">
     <p class="prop-card__location">${estudio.zona}</p>
-    <h3 class="prop-card__title">${estudio.nombre}</h3>
+    <h3 class="prop-card__title"><a href="${href}">${estudio.nombre}</a></h3>
     <div class="prop-card__meta">${this.renderMeta(estudio)}</div>
-    <div class="prop-card__footer">
-      <div>${this.renderPrice(estudio)}</div>
-      <a href="${href}"
-         class="prop-card__link"
-         data-i18n="cta.ver_detalle">Ver propiedad</a>
-    </div>
+    ${this.renderPrice(estudio)}
   </div>
 </article>`;
   },
 
   renderGrid(estudios, targetEl) {
     if (!targetEl) return;
-    targetEl.innerHTML = estudios.map((e, i) => this.renderCard(e, i)).join('');
+    targetEl.innerHTML = estudios.map(e => this.renderCard(e)).join('');
     // Re-aplicar i18n a los elementos recién inyectados
     if (typeof I18N !== 'undefined') I18N.apply(I18N.currentLang);
-    // Activar fade-in observer si nav.js ya corrió
-    if (typeof NAV !== 'undefined' && NAV._initFadeIn) NAV._initFadeIn();
   }
 };
 
@@ -189,9 +208,9 @@ document.addEventListener('ev:langchange', () => {
     const filter = grid.dataset.propGrid;       // "all" | "pv" | "gdl" | "bahia"
     const limit  = parseInt(grid.dataset.limit, 10) || null;
     if (typeof ESTUDIOS === 'undefined') return;
-    let list = filter === 'all' || !filter
+    let list = CARDS.ordenar(filter === 'all' || !filter
       ? ESTUDIOS
-      : ESTUDIOS.filter(e => e.ciudad === filter);
+      : ESTUDIOS.filter(e => e.ciudad === filter));
     if (limit) list = list.slice(0, limit);
     CARDS.renderGrid(list, grid);
   });
