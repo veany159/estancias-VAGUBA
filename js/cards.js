@@ -143,13 +143,8 @@ const CARDS = {
       : estudio.precio.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const unitKey = `estudio.precio_${estudio.unidad}`;
     const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
-    const hasPromo = estudio.precio_regular && estudio.precio_regular > estudio.precio;
-    const regFmt = hasPromo ? (estudio.precio_regular % 1 === 0 ? estudio.precio_regular.toLocaleString('es-MX') : estudio.precio_regular.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : '';
-    const promoTag = hasPromo ? `<span class="prop-card__promo">${en ? 'Summer deal' : 'Promoción de verano'}</span>` : '';
-    const promoReg = hasPromo ? ` <s>$${regFmt}</s>` : '';
-    return `<span class="prop-card__price">${promoTag}
-              $${precio} <small>MXN</small>
-              <span class="prop-card__price-unit" data-i18n="${unitKey}">${estudio.unidad === 'noche' ? '/ noche' : '/ mes'}</span>${promoReg}
+    return `<span class="prop-card__price">$${precio} <small>MXN</small>
+              <span class="prop-card__price-unit" data-i18n="${unitKey}">${estudio.unidad === 'noche' ? '/ noche' : '/ mes'}</span>
             </span>`;
   },
 

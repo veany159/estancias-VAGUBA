@@ -84,6 +84,10 @@
     const pvIntro = document.getElementById('pv-intro');
     if (pvIntro) pvIntro.hidden = filter !== 'pv';
 
+    // Guadalajara no está en Airbnb: ahí todo ya es reserva directa
+    const directo = document.getElementById('cat-directo');
+    if (directo) directo.hidden = filter === 'gdl';
+
     // Re-aplicar i18n a los textos nuevos
     if (typeof I18N !== 'undefined' && I18N.apply) I18N.apply(I18N.currentLang);
 
@@ -93,6 +97,7 @@
     setActiveTab(filter);
     renderGrid(filter);
     if (pushUrl) updateUrl(filter);
+    if (typeof WHATSAPP !== 'undefined') WHATSAPP.actualizar();
     // Scroll smooth a la primera card si no estamos ya cerca
     const grid = document.querySelector('[data-prop-grid]');
     if (grid && window.scrollY > 400) {

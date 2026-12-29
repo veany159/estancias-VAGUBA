@@ -73,10 +73,9 @@
 .prop-hero__price { font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 .prop-hero__price small, .prop-hero__price-unit { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--text-soft); }
 .prop-hero__price-na { font-size: 1.4rem; }
-.prop-hero__promo-tag { display: block; font-size: var(--fs-sm); letter-spacing: 0; color: var(--mostaza-d); }
-.prop-hero__price-regular { display: block; font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
 .prop-hero__price-note { margin-top: 0.2rem; font-size: var(--fs-sm); color: var(--text-muted); }
-.prop-hero__mensual { margin-top: 0.9rem; padding: 0.7rem 0.9rem; font-size: var(--fs-sm); line-height: 1.45; color: var(--teja-d); background: var(--ocre-claro); border-radius: var(--r-sm); }
+.prop-hero__mensual { margin-top: 0.7rem; font-size: var(--fs-sm); line-height: 1.45; color: var(--text-soft); }
+.prop-hero__directo { margin-top: 0.9rem; padding: 0.7rem 0.9rem; font-size: var(--fs-sm); line-height: 1.45; color: var(--teja-d); background: var(--ocre-claro); border-radius: var(--r-sm); }
 .prop-hero__condicion { margin-top: 0.9rem; font-size: var(--fs-sm); color: var(--text-soft); }
 .prop-hero__condicion::first-letter { text-transform: uppercase; }
 .prop-hero__ocupada { margin-top: 1rem; padding: 0.8rem 0.95rem; font-size: var(--fs-sm); line-height: 1.45; background: var(--arena); border-radius: var(--r-sm); }
@@ -101,8 +100,8 @@
 }
 
 /* ─── Calendario ─────────────────────────────────────── */
-.calendar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); min-height: 280px; }
-@media (max-width: 620px) { .calendar { grid-template-columns: minmax(0, 1fr); } }
+.calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.1rem, 2.2vw, 1.75rem); min-height: 280px; }
+@media (max-width: 700px) { .calendar { grid-template-columns: minmax(0, 1fr); } }
 .calendar__loading, .calendar > .calendar__legend { grid-column: 1 / -1; }
 .calendar__loading { text-align: center; padding-block: 4rem; color: var(--text-muted); }
 .cal-month__head { margin-bottom: 0.8rem; text-align: center; font-weight: 600; }

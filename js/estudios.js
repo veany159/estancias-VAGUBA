@@ -2,6 +2,8 @@
    ESTANCIAS VAGUBA — estudios.js
    Datos reales de las 10 propiedades (fuente: CSV)
    Sin datos inventados — precios ausentes = consultar
+   Precios por noche: tarifa propia del sitio, definida por Veany el
+   29-dic-2026. No se copian de Airbnb
 ═══════════════════════════════════════════════════════ */
 
 const ESTUDIOS = [
@@ -241,8 +243,7 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   400,
-    precio_regular: 600,
+    precio:   600,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1585193692028592928",
     fotos:    null,
@@ -281,8 +282,7 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   500,
-    precio_regular: 700,
+    precio:   700,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1585221124259857340",
     fotos:    null,
@@ -321,8 +321,7 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   500,
-    precio_regular: 700,
+    precio:   700,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1606683299889315259",
     fotos:    null,

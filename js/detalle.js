@@ -40,13 +40,7 @@
       ? tr('estudio.precio_noche')
       : tr('estudio.precio_mes');
     const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
-    const hasPromo = estudio.precio_regular && estudio.precio_regular > estudio.precio;
-    let html = `$${fmt(estudio.precio)} <small>MXN</small> <span class="prop-hero__price-unit">${unidad}</span>`;
-    if (hasPromo) {
-      const tag = `<span class="prop-hero__promo-tag">${en ? 'Summer deal' : 'Promoción de verano'}</span>`;
-      const reg = `<span class="prop-hero__price-regular">${en ? 'Regular' : 'Antes'} <s>$${fmt(estudio.precio_regular)} MXN</s></span>`;
-      html = `${tag}${html}${reg}`;
-    }
+    const html = `$${fmt(estudio.precio)} <small>MXN</small> <span class="prop-hero__price-unit">${unidad}</span>`;
     return {
       html,
       note: estudio.nota_precio
@@ -192,7 +186,7 @@
       if (estudio[key]) el.hidden = false;
     });
 
-    // ── Precio: re-aplicar al cambiar idioma (unidad + promoción) ──
+    // ── Precio: re-aplicar al cambiar idioma (unidad y nota) ──
     {
       const priceEl = qs('[data-bind="precio_html"]');
       const noteEl = qs('[data-bind="precio_nota"]');
@@ -239,6 +233,28 @@
       if (!window._ocupadaLangBound) {
         window._ocupadaLangBound = true;
         window.addEventListener('ev:langchange', applyOcupada);
+      }
+    }
+
+    // ── Reserva directa: WhatsApp en la ficha y, si también está en Airbnb, aviso de descuento ──
+    {
+      const actions = qs('.prop-hero__actions');
+      if (actions && !qs('.prop-hero__wa')) {
+        if (estudio.airbnb) {
+          const aviso = document.createElement('p');
+          aviso.className = 'prop-hero__directo';
+          aviso.dataset.i18n = 'prop.directo';
+          actions.parentNode.insertBefore(aviso, actions);
+        }
+        const wa = document.createElement('a');
+        wa.className = 'btn btn--ghost prop-hero__wa';
+        wa.target = '_blank';
+        wa.rel = 'noopener';
+        wa.href = `https://wa.me/${WHATSAPP.numero}`;
+        wa.dataset.i18n = 'prop.cta_whatsapp';
+        actions.insertBefore(wa, actions.children[1] || null);
+        I18N.apply(I18N.currentLang);
+        WHATSAPP.actualizar();
       }
     }
 

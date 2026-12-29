@@ -2,7 +2,7 @@
    CALENDAR — calendar.js
    - Fetch iCal de Airbnb vía /.netlify/functions/ical-proxy
    - Parser .ics simple (solo VEVENT, DTSTART/DTEND, todo-el-día)
-   - Render 2 meses (mes actual + siguiente) en grid 7x6
+   - Render 3 meses (el actual y los dos siguientes) en grid 7x6
 ═══════════════════════════════════════════════════════ */
 
 (function () {
@@ -101,10 +101,10 @@
     const today = new Date();
     const m0 = today.getMonth();
     const y0 = today.getFullYear();
-    const next = new Date(y0, m0 + 1, 1);
-
-    container.innerHTML = renderMonth(y0, m0, events, today) +
-                          renderMonth(next.getFullYear(), next.getMonth(), events, today);
+    container.innerHTML = [0, 1, 2].map(n => {
+      const mes = new Date(y0, m0 + n, 1);
+      return renderMonth(mes.getFullYear(), mes.getMonth(), events, today);
+    }).join('');
   }
 
   async function mount(container, estudio) {
