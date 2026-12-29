@@ -7,6 +7,22 @@
 const TRANSLATIONS = {
 
   es: {
+
+    /* ── Buscador, filtros y galería ────────────── */
+    "search.destino":          "Destino",
+    "search.destino_todos":    "Todos los destinos",
+    "search.estancia":         "Estancia",
+    "search.estancia_todas":   "Noche o mes",
+    "search.estancia_noche":   "Por noche",
+    "search.estancia_mes":     "Por mes",
+    "search.huespedes":        "Huéspedes",
+    "search.huespedes_todos":  "Cualquiera",
+    "search.huespedes_filtro": "Huéspedes",
+    "cat.empty_filtros":       "No hay propiedades con esos filtros. Prueba con otro destino o menos huéspedes.",
+    "prop.ver_fotos":          "Ver las {n} fotos",
+    "prop.cerrar":             "Cerrar",
+    "blog.latest":             "Artículos publicados",
+    "blog.next":               "Próximos artículos",
     /* ── Navegación V2 ──────────────────────────── */
     "nav.propiedades":       "Propiedades",
     "nav.estudios":          "Propiedades",        /* alias V1 */
@@ -107,14 +123,14 @@ const TRANSLATIONS = {
     "cat.filter.gdl":          "Guadalajara",
     "cat.empty":               "No hay propiedades en este destino por ahora.",
     /* Intro Guadalajara — La casa de la tía Evangelina */
-    "gdl.intro.eyebrow": "— La Perla, Guadalajara",
+    "gdl.intro.eyebrow": "La Perla, Guadalajara",
     "gdl.intro.titulo": "La casa de la tía Evangelina",
     "gdl.intro.historia": "En la colonia La Perla, en Guadalajara, hay una casa que siempre estuvo llena de vida y de cantos. Era la casa de la tía Evangelina, y a ella le encantaban los pájaros: los cuidaba, los escuchaba cada mañana y llenaban de color cada rincón. Hoy la casa sigue en pie, convertida en cuatro estudios para recibir huéspedes, y en su honor cada uno lleva el nombre de un ave —Colibrí, Canario, Gorrión y Cacatúas—, para que su cariño siga acompañando a quien se queda aquí.",
     "gdl.intro.inmueble_t": "El inmueble",
     "gdl.intro.inmueble": "Es una casa familiar cuya planta alta alberga los cuatro estudios. Se sube por escaleras al segundo piso, donde un recibidor de uso común da paso a las tres primeras puertas —Colibrí (A), Canario (B) y Gorrión (C)—; Cacatúas (D) está pasando un pasillo. Los estudios A y B cuentan con balcón. Como áreas comunes hay recibidor y un patio de servicio con lavadora y lavadero, con servicio de limpieza una vez por semana. Todos los estudios cuentan con WiFi.",
     "gdl.intro.seguro_t": "Familiar y seguro",
     "gdl.intro.seguro": "La seguridad es muy importante para nosotros: no se admiten visitas, solo huéspedes. Cada estudio recibe llave de la puerta de ingreso, del cancel que da al recibidor y de su propia chapa.",
-    "pv.intro.eyebrow":  "— Col. Primavera, Puerto Vallarta",
+    "pv.intro.eyebrow":  "Col. Primavera, Puerto Vallarta",
     "pv.intro.titulo":   "Casa Heidi",
     "pv.intro.intro":    "En la Colonia Primavera de Puerto Vallarta, a solo 15 minutos del centro histórico y del malecón, Casa Heidi nació de una idea simple: tomar una casa familiar completa y convertirla en estudios amueblados independientes para que cada huésped tenga su propio espacio, su propia puerta, y la libertad de sentirse en casa — no en un cuarto de hotel.",
     "pv.intro.estudios_t": "Los estudios",
@@ -286,6 +302,7 @@ const TRANSLATIONS = {
     "estudio.amenidades":      "Amenidades",
     "estudio.condiciones":     "Condiciones",
     "estudio.huespedes":       "huéspedes",
+    "estudio.huesped":       "huésped",
     "estudio.habitaciones":    "habitación",
     "estudio.habitaciones_pl": "habitaciones",
     "estudio.banos":           "baño",
@@ -359,6 +376,22 @@ const TRANSLATIONS = {
   },
 
   en: {
+
+    /* ── Search, filters and gallery ────────────── */
+    "search.destino":          "Destination",
+    "search.destino_todos":    "All destinations",
+    "search.estancia":         "Stay",
+    "search.estancia_todas":   "Nightly or monthly",
+    "search.estancia_noche":   "Nightly",
+    "search.estancia_mes":     "Monthly",
+    "search.huespedes":        "Guests",
+    "search.huespedes_todos":  "Any number",
+    "search.huespedes_filtro": "Guests",
+    "cat.empty_filtros":       "No homes match those filters. Try another destination or fewer guests.",
+    "prop.ver_fotos":          "See all {n} photos",
+    "prop.cerrar":             "Close",
+    "blog.latest":             "Published articles",
+    "blog.next":               "Coming next",
     /* ── Navigation V2 ──────────────────────────── */
     "nav.propiedades":       "Stays",
     "nav.estudios":          "Stays",
@@ -459,14 +492,14 @@ const TRANSLATIONS = {
     "cat.filter.gdl":          "Guadalajara",
     "cat.empty":               "No properties in this destination right now.",
     /* Intro Guadalajara — Aunt Evangelina's house */
-    "gdl.intro.eyebrow": "— La Perla, Guadalajara",
+    "gdl.intro.eyebrow": "La Perla, Guadalajara",
     "gdl.intro.titulo": "Aunt Evangelina's house",
     "gdl.intro.historia": "In the La Perla neighborhood of Guadalajara stands a house that was always full of life and birdsong. It was Aunt Evangelina's home, and she loved birds: she cared for them, listened to them every morning, and they filled every corner with color. Today the house still stands, now four studios that welcome guests, and in her memory each one carries the name of a bird —Colibrí, Canario, Gorrión and Cacatúas— so her warmth keeps company with everyone who stays here.",
     "gdl.intro.inmueble_t": "The building",
     "gdl.intro.inmueble": "It's a family house whose upper floor holds the four studios. You climb the stairs to the second floor, where a shared entrance hall opens onto the first three doors —Colibrí (A), Canario (B) and Gorrión (C)—; Cacatúas (D) sits just down a corridor. Studios A and B have a balcony. Shared areas include the entrance hall and a service patio with a washing machine and washing sink, cleaned once a week. Every studio has WiFi.",
     "gdl.intro.seguro_t": "Family-run and secure",
     "gdl.intro.seguro": "Security matters a great deal to us: no outside visitors, guests only. Each studio comes with a key to the main entrance, to the upper gate that leads to the entrance hall, and to its own lock.",
-    "pv.intro.eyebrow":  "— Col. Primavera, Puerto Vallarta",
+    "pv.intro.eyebrow":  "Col. Primavera, Puerto Vallarta",
     "pv.intro.titulo":   "Casa Heidi",
     "pv.intro.intro":    "In the Colonia Primavera neighborhood of Puerto Vallarta, just 15 minutes from the historic center and the malecón, Casa Heidi was born from a simple idea: take a full family home and convert it into independent furnished studios so every guest has their own space, their own door, and the freedom to feel at home — not in a hotel room.",
     "pv.intro.estudios_t": "The studios",
@@ -638,6 +671,7 @@ const TRANSLATIONS = {
     "estudio.amenidades":      "Amenities",
     "estudio.condiciones":     "Conditions",
     "estudio.huespedes":       "guests",
+    "estudio.huesped":       "guest",
     "estudio.habitaciones":    "bedroom",
     "estudio.habitaciones_pl": "bedrooms",
     "estudio.banos":           "bathroom",
@@ -749,7 +783,7 @@ const I18N = {
       const key = el.getAttribute('data-i18n');
       if (t[key] !== undefined) {
         // \n → <br>, <em> permitido por seguridad limitada al markup propio
-        el.innerHTML = t[key].replace(/\n/g, '<br>');
+        el.innerHTML = t[key].replace(/\n/g, ' <br>');
       }
     });
 
@@ -799,7 +833,7 @@ const I18N = {
     const next = this.currentLang === 'es' ? 'en' : 'es';
     this.apply(next);
     // Notificar a otros componentes (e.g. render de cards) para re-renderizar
-    document.dispatchEvent(new CustomEvent('ev:langchange', { detail: { lang: next } }));
+    document.dispatchEvent(new CustomEvent('ev:langchange', { bubbles: true, detail: { lang: next } }));
   },
 
   _updateToggle() {

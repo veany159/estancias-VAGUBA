@@ -19,13 +19,13 @@
 <!-- Fuentes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 
 <!-- CSS -->
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/catalogo.css">
+<link rel="stylesheet" href="css/variables.css?v=20261229">
+<link rel="stylesheet" href="css/base.css?v=20261229">
+<link rel="stylesheet" href="css/home.css?v=20261229">
+<link rel="stylesheet" href="css/catalogo.css?v=20261229">
 
 
   <!-- ── Google Analytics 4 ──────────────────────── -->
@@ -50,10 +50,6 @@
   <header class="cat-header section section--sm">
     <div class="container">
       <div class="cat-header__inner">
-        <div class="section-head__eyebrow-wrap">
-          <span class="section-head__number" data-i18n="cat.number">— 02 / Catálogo</span>
-          <span class="section-head__rule" aria-hidden="true"></span>
-        </div>
         <h1 class="cat-header__title">
           <span data-i18n="cat.title_a">Todas las</span>
           <em data-i18n="cat.title_b">estancias</em>
@@ -79,6 +75,21 @@
         <li><button class="cat-filter" data-filter="bahia" role="tab" aria-selected="false"><span data-i18n="cat.filter.bahia">Bahía de Banderas</span> <span class="cat-filter__count" data-count="bahia"></span></button></li>
         <li><button class="cat-filter" data-filter="gdl"   role="tab" aria-selected="false"><span data-i18n="cat.filter.gdl">Guadalajara</span> <span class="cat-filter__count" data-count="gdl"></span></button></li>
       </ul>
+      <div class="cat-filters__more">
+        <select class="select" id="f-estancia" aria-label="Estancia" data-i18n-aria="search.estancia">
+          <option value="" data-i18n="search.estancia_todas">Noche o mes</option>
+          <option value="noche" data-i18n="search.estancia_noche">Por noche</option>
+          <option value="mes" data-i18n="search.estancia_mes">Por mes</option>
+        </select>
+        <select class="select" id="f-huespedes" aria-label="Huéspedes" data-i18n-aria="search.huespedes">
+          <option value="" data-i18n="search.huespedes_filtro">Huéspedes</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
     </div>
   </nav>
 
@@ -94,7 +105,7 @@
   <section class="section section--sm pv-intro" id="pv-intro" aria-labelledby="pv-intro-h" hidden>
     <div class="container">
       <div class="gdl-intro__inner">
-        <span class="section-head__number" style="color:var(--mostaza-d);" data-i18n="pv.intro.eyebrow">— Col. Primavera, Puerto Vallarta</span>
+        <span class="gdl-intro__place" data-i18n="pv.intro.eyebrow">Col. Primavera, Puerto Vallarta</span>
         <h2 id="pv-intro-h" data-i18n="pv.intro.titulo">Casa Heidi</h2>
         <p data-i18n="pv.intro.intro">En la Colonia Primavera de Puerto Vallarta, a solo 15 minutos del centro histórico y del malecón, Casa Heidi nació de una idea simple: tomar una casa familiar completa y convertirla en estudios amueblados independientes para que cada huésped tenga su propio espacio, su propia puerta, y la libertad de sentirse en casa — no en un cuarto de hotel.</p>
         <h3 data-i18n="pv.intro.estudios_t">Los estudios</h3>
@@ -108,7 +119,7 @@
   <section class="section section--sm gdl-intro" id="gdl-intro" aria-labelledby="gdl-intro-h" hidden>
     <div class="container">
       <div class="gdl-intro__inner">
-        <span class="section-head__number" data-i18n="gdl.intro.eyebrow">— La Perla, Guadalajara</span>
+        <span class="gdl-intro__place" data-i18n="gdl.intro.eyebrow">La Perla, Guadalajara</span>
         <h2 id="gdl-intro-h" data-i18n="gdl.intro.titulo">La casa de la tía Evangelina</h2>
         <p data-i18n="gdl.intro.historia">En la colonia La Perla, en Guadalajara, hay una casa que siempre estuvo llena de vida y de cantos. Era la casa de la tía Evangelina, y a ella le encantaban los pájaros: los cuidaba, los escuchaba cada mañana y llenaban de color cada rincón. Hoy la casa sigue en pie, convertida en cuatro estudios para recibir huéspedes, y en su honor cada uno lleva el nombre de un ave —Colibrí, Canario, Gorrión y Cacatúas—, para que su cariño siga acompañando a quien se queda aquí.</p>
         <h3 data-i18n="gdl.intro.inmueble_t">El inmueble</h3>
@@ -127,7 +138,7 @@
 
       <!-- Estado vacío (solo se muestra si filtro no tiene resultados) -->
       <div class="cat-empty" hidden>
-        <p data-i18n="cat.empty">No hay propiedades en este destino por ahora.</p>
+        <p data-i18n="cat.empty_filtros">No hay propiedades con esos filtros. Prueba con otro destino o menos huéspedes.</p>
       </div>
     </div>
   </main>
@@ -135,9 +146,8 @@
   <!-- ═══════════════════════════════════════════════════
        CTA — ¿no encuentras lo que buscas?
   ═══════════════════════════════════════════════════ -->
-  <section class="section section--sm cat-cta" aria-labelledby="cat-cta-h">
+  <section class="section cat-cta" aria-labelledby="cat-cta-h">
     <div class="container container--reading" style="text-align:center;">
-      <span class="section-head__number" style="color:var(--mostaza-d);">— Pregunta</span>
       <h2 id="cat-cta-h" class="cat-cta__title">
         <span data-i18n="cat.cta.title_a">¿Buscas algo</span>
         <em data-i18n="cat.cta.title_b">específico</em>?
@@ -158,11 +168,11 @@
   <!-- ═══════════════════════════════════════════════════
        Scripts — orden: i18n, estudios, cards, nav
   ═══════════════════════════════════════════════════ -->
-  <script src="js/i18n.js"></script>
-  <script src="js/estudios.js"></script>
-  <script src="js/cards.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/catalogo.js"></script>
+  <script src="js/i18n.js?v=20261229"></script>
+  <script src="js/estudios.js?v=20261229"></script>
+  <script src="js/cards.js?v=20261229"></script>
+  <script src="js/nav.js?v=20261229"></script>
+  <script src="js/catalogo.js?v=20261229"></script>
 
 </body>
 </html>

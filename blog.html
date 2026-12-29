@@ -13,12 +13,12 @@
 <link rel="icon" type="image/png" href="img/favicon-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/blog.css">
+<link rel="stylesheet" href="css/variables.css?v=20261229">
+<link rel="stylesheet" href="css/base.css?v=20261229">
+<link rel="stylesheet" href="css/home.css?v=20261229">
+<link rel="stylesheet" href="css/blog.css?v=20261229">
 
 
   <!-- ── Google Analytics 4 ──────────────────────── -->
@@ -40,10 +40,6 @@
     <div class="container">
 
       <header class="blog-header">
-        <div class="section-head__eyebrow-wrap">
-          <span class="section-head__number">— 06 / Bitácora</span>
-          <span class="section-head__rule" aria-hidden="true"></span>
-        </div>
         <h1 class="blog-title">
           <span data-i18n="blog.title_a">Guías, recomendaciones</span><br>
           <em data-i18n="blog.title_b">y crónicas locales</em>.
@@ -54,68 +50,41 @@
       </header>
 
       <!-- Artículos publicados -->
-      <section style="margin-bottom: var(--space-3xl);">
+      <section>
 
-        <p style="font-family:var(--font-body);font-size:var(--fs-2xs);font-weight:500;letter-spacing:var(--ls-xwide);text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-xl);">
-          Latest articles
-        </p>
+        <h2 class="blog-label" data-i18n="blog.latest">Artículos publicados</h2>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-lg);">
+        <div class="blog-posts">
 
           <!-- Article 1 -->
-          <a href="blog/cuanto-cuesta-rentar-en-puerto-vallarta.html"
-             style="background:var(--marfil);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;text-decoration:none;display:block;transition:all 0.2s;">
-            <div style="padding:var(--space-xl) var(--space-xl) var(--space-lg);">
-              <span style="font-family:var(--font-body);font-size:var(--fs-2xs);font-weight:500;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--terracota);display:block;margin-bottom:var(--space-md);">
-                Expat &amp; Nomad Guide · Puerto Vallarta
-              </span>
-              <h2 style="font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--fs-xl);color:var(--text);line-height:1.2;margin:0 0 var(--space-md);">
-                How Much Does It Cost to Rent in Puerto Vallarta in 2026?
-              </h2>
-              <p style="font-size:var(--fs-sm);line-height:var(--lh-relaxed);color:var(--text-soft);margin:0 0 var(--space-lg);">
-                Real prices, by neighborhood, by length of stay.
-                Written by local property owners — not a blog aggregator.
-              </p>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:var(--space-md);border-top:1px solid var(--line);">
-                <span style="font-size:var(--fs-xs);color:var(--text-muted);">August 24, 2026 · 8 min</span>
-                <span style="font-size:var(--fs-xs);font-weight:500;color:var(--terracota);">Read →</span>
-              </div>
-            </div>
+          <a class="blog-post" href="blog/cuanto-cuesta-rentar-en-puerto-vallarta.html">
+            <img src="img/propiedades/departamento-los-sauces-puerto-vallarta-10.jpg" alt="Edificio en Fracc. Los Sauces, Puerto Vallarta" loading="lazy">
+            <span class="blog-post__tag">Expat &amp; Nomad Guide · Puerto Vallarta</span>
+            <h3 class="blog-post__title">How Much Does It Cost to Rent in Puerto Vallarta in 2026?</h3>
+            <p class="blog-post__desc">Real prices, by neighborhood, by length of stay.
+                Written by local property owners — not a blog aggregator.</p>
+            <span class="blog-post__meta">August 24, 2026 · 8 min<strong>Read →</strong></span>
           </a>
 
           <!-- Article 2 -->
-          <a href="blog/la-casa-de-los-pajaros-art-deco-la-perla-guadalajara.html"
-             style="background:var(--marfil);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;text-decoration:none;display:block;transition:all 0.2s;">
-            <div style="padding:var(--space-xl) var(--space-xl) var(--space-lg);">
-              <span style="font-family:var(--font-body);font-size:var(--fs-2xs);font-weight:500;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--terracota);display:block;margin-bottom:var(--space-md);">
-                Historia · La Perla, Guadalajara
-              </span>
-              <h2 style="font-family:var(--font-display);font-style:italic;font-weight:400;font-size:var(--fs-xl);color:var(--text);line-height:1.2;margin:0 0 var(--space-md);">
-                La Casa de los Pájaros: Art Déco restaurado en La Perla
-              </h2>
-              <p style="font-size:var(--fs-sm);line-height:var(--lh-relaxed);color:var(--text-soft);margin:0 0 var(--space-lg);">
-                Calle Prosperidad 214. Décadas de abandono, restauración desde cero por la Arq. Claudia Paredes.
-                El edificio que Xavier Iturbide fotografió para El Informador.
-              </p>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:var(--space-md);border-top:1px solid var(--line);">
-                <span style="font-size:var(--fs-xs);color:var(--text-muted);">28 de agosto, 2026 · 5 min</span>
-                <span style="font-size:var(--fs-xs);font-weight:500;color:var(--terracota);">Leer →</span>
-              </div>
-            </div>
+          <a class="blog-post" href="blog/la-casa-de-los-pajaros-art-deco-la-perla-guadalajara.html">
+            <img src="img/propiedades/estudio-b-gdl-3.jpg" alt="Fachada art déco de Prosperidad 214, La Perla" loading="lazy">
+            <span class="blog-post__tag">Historia · La Perla, Guadalajara</span>
+            <h3 class="blog-post__title">La Casa de los Pájaros: Art Déco restaurado en La Perla</h3>
+            <p class="blog-post__desc">Calle Prosperidad 214. Décadas de abandono, restauración desde cero por la Arq. Claudia Paredes.
+                El edificio que Xavier Iturbide fotografió para El Informador.</p>
+            <span class="blog-post__meta">28 de agosto, 2026 · 5 min<strong>Leer →</strong></span>
           </a>
 
         </div>
       </section>
 
       <!-- Categorías (próximos artículos) -->
-      <p style="font-family:var(--font-body);font-size:var(--fs-2xs);font-weight:500;letter-spacing:var(--ls-xwide);text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-xl);">
-        Coming next
-      </p>
+      <h2 class="blog-label" data-i18n="blog.next">Próximos artículos</h2>
       <ul class="blog-cats">
 
         <li class="blog-cat">
-          <span class="blog-cat__num">№ 02</span>
-          <h2 class="blog-cat__title">Living in La Perla, Guadalajara</h2>
+          <h3 class="blog-cat__title">Living in La Perla, Guadalajara</h3>
           <p class="blog-cat__desc">
             The neighborhood guide for digital nomads. Where to eat, work, and live
             in Guadalajara's most authentic colonia.
@@ -124,8 +93,7 @@
         </li>
 
         <li class="blog-cat">
-          <span class="blog-cat__num">№ 03</span>
-          <h2 class="blog-cat__title">Long-term rental vs Airbnb in Puerto Vallarta</h2>
+          <h3 class="blog-cat__title">Long-term rental vs Airbnb in Puerto Vallarta</h3>
           <p class="blog-cat__desc">
             What nobody tells you. The real cost difference, the risks on both sides,
             and when each option actually makes sense.
@@ -134,8 +102,7 @@
         </li>
 
         <li class="blog-cat">
-          <span class="blog-cat__num">№ 04</span>
-          <h2 class="blog-cat__title" data-i18n="blog.cat3.title">Crónicas del Pacífico</h2>
+          <h3 class="blog-cat__title" data-i18n="blog.cat3.title">Crónicas del Pacífico</h3>
           <p class="blog-cat__desc" data-i18n="blog.cat3.desc">
             Historias de los lugares y las personas que dan textura a esta franja de costa.
           </p>
@@ -166,8 +133,8 @@
 
   <div id="footer-placeholder"></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/nav.js"></script>
+  <script src="js/i18n.js?v=20261229"></script>
+  <script src="js/nav.js?v=20261229"></script>
   <script>
     // Subscribe simple — usa reservation function con interes=blog_subscribe
     (function () {
