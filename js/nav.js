@@ -5,6 +5,43 @@
    hamburger móvil y animaciones de entrada.
 ═══════════════════════════════════════════════════════ */
 
+/* WhatsApp: número y mensaje en un solo lugar.
+   En la ficha de una propiedad el mensaje lleva su nombre; en el catálogo
+   filtrado, la ciudad; en el resto, un texto general. */
+const WHATSAPP = {
+  numero: '5213221367952',
+
+  mensaje() {
+    const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
+    const params = new URLSearchParams(location.search);
+    const ficha = /\/propiedades\//.test(location.pathname);
+    const estudio = ficha && typeof ESTUDIOS !== 'undefined'
+      && ESTUDIOS.find(e => e.slug === params.get('slug'));
+    if (estudio) {
+      const cual = `${estudio.nombre} (${estudio.zona})`;
+      return en
+        ? `Hi, I'm looking for a place to stay and I'm interested in ${cual}. Is it available?`
+        : `Hola, busco hospedaje y me interesa ${cual}. ¿Está disponible?`;
+    }
+    const ciudad = { pv: 'Puerto Vallarta', bahia: 'Bahía de Banderas', gdl: 'Guadalajara' }[params.get('ciudad')];
+    if (ciudad) {
+      return en
+        ? `Hi, I'm looking for a place to stay in ${ciudad}. What do you have available?`
+        : `Hola, busco hospedaje en ${ciudad}. ¿Qué estancias tienen disponibles?`;
+    }
+    return en
+      ? "Hi, I'm looking for a place to stay with Estancias Vaguba. What do you have available?"
+      : 'Hola, busco hospedaje con Estancias Vaguba. ¿Qué estancias tienen disponibles?';
+  },
+
+  actualizar() {
+    const href = `https://wa.me/${this.numero}?text=${encodeURIComponent(this.mensaje())}`;
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(a => { a.href = href; });
+  }
+};
+
+document.addEventListener('ev:langchange', () => WHATSAPP.actualizar());
+
 const NAV = {
 
   getActivePage() {
@@ -42,7 +79,7 @@ const NAV = {
       <a href="${base}nosotros.html"    class="${cls('nosotros')}"    data-i18n="nav.nosotros">Nosotros</a>
       <a href="${base}blog.html"        class="${cls('blog')}"        data-i18n="nav.blog">Blog</a>
       <a href="${base}contacto.html"    class="${cls('contacto')}"    data-i18n="nav.contacto">Contacto</a>
-      <a href="https://wa.me/523221399526" class="btn btn--ghost nav__wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://wa.me/5213221367952" class="btn btn--ghost nav__wa" target="_blank" rel="noopener">WhatsApp</a>
       <button class="lang-toggle"
               aria-label="Cambiar idioma"
               data-i18n-aria="nav.lang_label">EN</button>
@@ -105,7 +142,7 @@ const NAV = {
         <div class="footer__heading" data-i18n="footer.contacto_titulo">Contacto</div>
         <div class="footer__links">
           <a href="mailto:estanciasvaguba@gmail.com" class="footer__link">estanciasvaguba@gmail.com</a>
-          <a href="https://wa.me/523221399526" class="footer__link" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://wa.me/5213221367952" class="footer__link" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
 
@@ -191,4 +228,5 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof I18N !== 'undefined') {
     I18N.apply(I18N.currentLang);
   }
+  WHATSAPP.actualizar();
 });

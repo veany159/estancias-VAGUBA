@@ -118,10 +118,8 @@
 .prop-card__meta { display: flex; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--text-soft); }
 .prop-card__meta > span:not(:last-child)::after { content: "·"; margin-inline: 0.45rem; }
 .prop-card__price { display: block; margin-top: 0.55rem; font-size: 1.125rem; font-weight: 600; }
-.prop-card__price small, .prop-card__price-unit, .prop-card__price s { font-size: var(--fs-sm); font-weight: 400; color: var(--text-soft); }
-.prop-card__price s { margin-left: 0.35rem; color: var(--text-muted); }
+.prop-card__price small, .prop-card__price-unit { font-size: var(--fs-sm); font-weight: 400; color: var(--text-soft); }
 .prop-card__price--consult { color: var(--teja); font-size: 1rem; }
-.prop-card__promo { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--mostaza-d); }
 
 /* ─── Destinos ───────────────────────────────────────── */
 .destinos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }

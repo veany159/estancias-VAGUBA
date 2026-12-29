@@ -2,6 +2,9 @@
    ESTANCIAS VAGUBA — estudios.js
    Datos reales de las 10 propiedades (fuente: CSV)
    Sin datos inventados — precios ausentes = consultar
+   Precios por noche: el más bajo visto en los anuncios públicos de
+   Airbnb el 29-dic-2026 (4 noches, 8-12 feb y 8-12 mar 2027), antes
+   de impuestos. Airbnb los mueve por fecha, por eso llevan desde: true
 ═══════════════════════════════════════════════════════ */
 
 const ESTUDIOS = [
@@ -159,7 +162,8 @@ const ESTUDIOS = [
     ciudad:   "bahia",
     zona:     "Valle Dorado, Bahía de Banderas",
     tipo:     "casa",
-    precio:   800,
+    precio:   1125,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1099577074845505541",
     renta_mensual: true,
@@ -197,7 +201,8 @@ const ESTUDIOS = [
     ciudad:   "bahia",
     zona:     "Valle Dorado, Bahía de Banderas",
     tipo:     "casa",
-    precio:   800,
+    precio:   1053,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/51508478",
     renta_mensual: true,
@@ -241,8 +246,8 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   400,
-    precio_regular: 600,
+    precio:   715,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1585193692028592928",
     fotos:    null,
@@ -281,8 +286,8 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   500,
-    precio_regular: 700,
+    precio:   800,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1585221124259857340",
     fotos:    null,
@@ -321,8 +326,8 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Col. Primavera, Puerto Vallarta",
     tipo:     "estudio",
-    precio:   500,
-    precio_regular: 700,
+    precio:   730,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/1606683299889315259",
     fotos:    null,
@@ -357,7 +362,8 @@ const ESTUDIOS = [
     ciudad:   "pv",
     zona:     "Fracc. Los Sauces, Puerto Vallarta",
     tipo:     "departamento",
-    precio:   900,
+    precio:   1028,
+    desde:    true,
     unidad:   "noche",
     airbnb:   "https://www.airbnb.mx/rooms/33198281",
     fotos:    null,

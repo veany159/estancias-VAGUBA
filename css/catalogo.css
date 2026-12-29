@@ -1,6 +1,5 @@
 /* ═══ CATÁLOGO — propiedades.html ═══════════════════════ */
 .cat-header { padding-bottom: 1.75rem; }
-.cat-header__lead2 { margin-top: 0.9rem; font-size: var(--fs-base); color: var(--text-soft); max-width: 82ch; }
 
 /* Filtros */
 .cat-filters {
@@ -29,13 +28,28 @@
   .cat-filters__more .select { flex: 1; min-width: 0; font-size: 1rem; }
 }
 
-/* Historia de cada casa */
-.gdl-intro, .pv-intro { background: var(--arena); }
-.gdl-intro__inner { max-width: 78ch; }
-.gdl-intro__place { font-size: var(--fs-sm); color: var(--text-muted); }
-.gdl-intro h2, .pv-intro h2 { margin: 0.15rem 0 0.9rem; }
-.gdl-intro h3, .pv-intro h3 { margin: 1.5rem 0 0.35rem; font-size: 1.2rem; }
-.gdl-intro p, .pv-intro p { color: var(--text-soft); }
+/* Aviso de reserva directa */
+.cat-directo {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+  margin-bottom: 2rem; padding: 1rem 1.25rem;
+  background: var(--ocre-claro); border-radius: var(--r-md);
+}
+.cat-directo[hidden] { display: none; }
+.cat-directo p { flex: 1 1 20rem; max-width: 70ch; }
+
+/* Historia de cada casa: presentación a la izquierda, datos a la derecha */
+.casa-intro { background: var(--arena); }
+.casa-intro__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.casa-intro__place { font-size: var(--fs-sm); color: var(--text-muted); }
+.casa-intro h2 { margin: 0.15rem 0 0.9rem; }
+.casa-intro p { color: var(--text-soft); }
+.casa-intro__datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.25rem; }
+.casa-intro__datos h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+
+.cat-quienes__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem clamp(2rem, 6vw, 5rem); }
+.cat-quienes__texto { color: var(--text-soft); }
+@media (max-width: 860px) { .casa-intro__grid, .cat-quienes__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .casa-intro__datos { grid-template-columns: minmax(0, 1fr); } .cat-directo .btn { width: 100%; } }
 
 .cat-grid-section { padding-block: clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem); }
 .cat-empty { padding: 4rem 1rem; text-align: center; font-size: var(--fs-md); color: var(--text-soft); }
