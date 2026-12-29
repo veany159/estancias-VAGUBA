@@ -45,7 +45,7 @@ Las propiedades con Airbnb necesitan una variable cada una, con el formato:
 ICAL_URL_<SLUG_EN_MAYÚSCULAS_CON_GUIÓN_BAJO>
 ```
 
-Las URLs iCal las exportas desde Airbnb en **Calendario → Disponibilidad → Sincronizar calendarios → Exportar calendario**.
+Las URLs iCal las exportas desde Airbnb en **Calendario → Disponibilidad → Vincular calendarios → Vincular con otro sitio web**. El enlace es privado: va solo en Netlify, nunca en el repositorio.
 
 | Propiedad | Variable a configurar |
 | --- | --- |

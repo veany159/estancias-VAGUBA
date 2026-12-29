@@ -109,6 +109,7 @@
 
   async function mount(container, estudio) {
     if (!container || !estudio || !estudio.airbnb) return;
+    const seccion = container.closest('.prop-disp');
     container.innerHTML = `<div class="calendar__loading">${
       (typeof I18N !== 'undefined' && I18N.t) ? I18N.t('prop.disp_loading') : 'Consultando disponibilidad…'
     }</div>`;
@@ -120,16 +121,17 @@
       if (!res.ok) throw new Error('http ' + res.status);
       const text = await res.text();
       const events = parseIcs(text);
+      if (seccion) seccion.classList.remove('prop-disp--sin-datos');
       render(container, events);
     } catch (err) {
-      // Si no hay sync configurado, mostrar calendario vacío (todo disponible)
-      // y un disclaimer discreto
-      render(container, []);
+      // Sin datos de Airbnb no se dibuja el calendario: mostrar todo libre sería falso
+      if (seccion) seccion.classList.add('prop-disp--sin-datos');
+      container.innerHTML = '';
       const note = document.createElement('p');
       note.className = 'calendar__legend';
       note.textContent = (lang() === 'en')
-        ? 'Live availability sync not configured yet — please ask via the form.'
-        : 'Sincronización en vivo aún no configurada — confirma disponibilidad por el formulario.';
+        ? 'We could not load the dates right now. Send us yours through the form and we will confirm availability.'
+        : 'No pudimos cargar las fechas en este momento. Mándanos las tuyas por el formulario y te confirmamos disponibilidad.';
       container.appendChild(note);
     }
 
