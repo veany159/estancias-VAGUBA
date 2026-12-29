@@ -183,7 +183,6 @@ const TRANSLATIONS = {
     "prop.404_title":          "Propiedad no encontrada",
     "prop.404_lead":           "El enlace que seguiste podría estar caducado o mal escrito.",
     "prop.404_cta":            "Ver todas las propiedades",
-    "prop.precio_nota_desde": "Por noche, antes de impuestos. Cambia según las fechas",
     "prop.directo": "Si reservas directo con nosotros podemos darte un descuento. Pregúntanos con tus fechas.",
     "prop.cta_whatsapp": "Preguntar por WhatsApp",
 
@@ -565,7 +564,6 @@ const TRANSLATIONS = {
     "prop.404_title":          "Property not found",
     "prop.404_lead":           "The link you followed may be expired or mistyped.",
     "prop.404_cta":            "Browse all properties",
-    "prop.precio_nota_desde": "Per night, before taxes. Varies by date",
     "prop.directo": "Book direct with us and we can offer you a discount. Ask us with your dates.",
     "prop.cta_whatsapp": "Ask on WhatsApp",
 

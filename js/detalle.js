@@ -40,13 +40,12 @@
       ? tr('estudio.precio_noche')
       : tr('estudio.precio_mes');
     const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
-    const desde = estudio.desde ? `<small>${en ? 'From' : 'Desde'}</small> ` : '';
-    const html = `${desde}$${fmt(estudio.precio)} <small>MXN</small> <span class="prop-hero__price-unit">${unidad}</span>`;
+    const html = `$${fmt(estudio.precio)} <small>MXN</small> <span class="prop-hero__price-unit">${unidad}</span>`;
     return {
       html,
       note: estudio.nota_precio
         ? (en ? estudio.nota_precio.en : estudio.nota_precio.es)
-        : tr('prop.precio_nota_' + (estudio.desde ? 'desde' : estudio.unidad === 'noche' ? 'noche' : 'mes'))
+        : tr('prop.precio_nota_' + (estudio.unidad === 'noche' ? 'noche' : 'mes'))
     };
   }
 

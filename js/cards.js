@@ -143,8 +143,7 @@ const CARDS = {
       : estudio.precio.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const unitKey = `estudio.precio_${estudio.unidad}`;
     const en = (typeof I18N !== 'undefined' && I18N.currentLang === 'en');
-    const desde = estudio.desde ? `<small>${en ? 'From' : 'Desde'}</small> ` : '';
-    return `<span class="prop-card__price">${desde}$${precio} <small>MXN</small>
+    return `<span class="prop-card__price">$${precio} <small>MXN</small>
               <span class="prop-card__price-unit" data-i18n="${unitKey}">${estudio.unidad === 'noche' ? '/ noche' : '/ mes'}</span>
             </span>`;
   },
