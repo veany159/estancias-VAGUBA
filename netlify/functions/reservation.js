@@ -27,6 +27,19 @@ function escapeHtml(s) {
   }[c]));
 }
 
+/** El nombre va en un correo que sale del dominio: solo letras, para que nadie meta enlaces ni HTML. */
+function nombreSeguro(s) {
+  return String(s || '').replace(/[^\p{L}\p{M}\s'’-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+
+/** Igual para el nombre de la propiedad: sin los signos que forman un enlace. */
+function propiedadSegura(s) {
+  return escapeHtml(String(s || '—').replace(/[.:/\\@<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100));
+}
+
+const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
+const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+
 function ownerHtml(d) {
   return `<!doctype html><html><body style="font-family:system-ui,sans-serif;background:#F5EFE0;padding:32px;color:#2B2B2B;">
   <div style="max-width:640px;margin:0 auto;background:#FFFDF9;padding:32px;border-radius:6px;">
@@ -51,15 +64,15 @@ function guestHtml(d) {
   const t = {
     es: {
       h: 'Recibimos tu solicitud',
-      hi: `Hola ${d.nombre},`,
-      body: `Gracias por contactarnos sobre <strong>${escapeHtml(d.propiedad_nombre || '—')}</strong>. Hemos recibido tu solicitud para llegar el ${escapeHtml(d.checkin)} y salir el ${escapeHtml(d.checkout)}.`,
+      hi: `Hola ${escapeHtml(nombreSeguro(d.nombre))},`,
+      body: `Gracias por contactarnos sobre <strong>${propiedadSegura(d.propiedad_nombre)}</strong>. Hemos recibido tu solicitud para llegar el ${escapeHtml(d.checkin)} y salir el ${escapeHtml(d.checkout)}.`,
       next: 'Confirmamos disponibilidad y te respondemos en menos de 24 horas — fines de semana incluidos.',
       sig: 'Saludos cordiales,<br>El equipo de <em>Estancias Vaguba</em>'
     },
     en: {
       h: 'We received your request',
-      hi: `Hi ${d.nombre},`,
-      body: `Thanks for reaching out about <strong>${escapeHtml(d.propiedad_nombre || '—')}</strong>. We've received your request for check-in ${escapeHtml(d.checkin)} and check-out ${escapeHtml(d.checkout)}.`,
+      hi: `Hi ${escapeHtml(nombreSeguro(d.nombre))},`,
+      body: `Thanks for reaching out about <strong>${propiedadSegura(d.propiedad_nombre)}</strong>. We've received your request for check-in ${escapeHtml(d.checkin)} and check-out ${escapeHtml(d.checkout)}.`,
       next: "We'll confirm availability and get back to you within 24 hours — weekends included.",
       sig: 'Warm regards,<br>The <em>Estancias Vaguba</em> team'
     }
@@ -132,6 +145,12 @@ export default async (request, context) => {
   // Validar mínimos
   if (!data.nombre || !data.email || !data.checkin || !data.checkout) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+      status: 400, headers: { ...cors, 'Content-Type': 'application/json' }
+    });
+  }
+
+  if (!EMAIL_RE.test(data.email) || !FECHA_RE.test(data.checkin) || !FECHA_RE.test(data.checkout)) {
+    return new Response(JSON.stringify({ error: 'Invalid email or dates' }), {
       status: 400, headers: { ...cors, 'Content-Type': 'application/json' }
     });
   }
